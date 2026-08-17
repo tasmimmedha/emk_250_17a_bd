@@ -1,0 +1,29 @@
+{
+  "note": "Static knowledge base for v1. Sample data for the demo — verify before production use.",
+  "hospitals": [
+    { "name": "Dhaka Medical College Hospital", "tier": "national", "district": "Dhaka", "services": ["emergency", "general medicine", "surgery", "hematology", "blood transfusion"] },
+    { "name": "Bangabandhu Sheikh Mujib Medical University (BSMMU)", "tier": "national", "district": "Dhaka", "services": ["specialist consultation", "oncology", "hematology", "surgery"] },
+    { "name": "National Institute of Cancer Research & Hospital", "tier": "national", "district": "Dhaka", "services": ["cancer diagnosis", "chemotherapy", "radiotherapy"] },
+    { "name": "Shaheed Suhrawardy Medical College Hospital", "tier": "national", "district": "Dhaka", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Square Hospitals Ltd", "tier": "private", "district": "Dhaka", "services": ["emergency", "oncology", "hematology", "surgery"] },
+    { "name": "United Hospital", "tier": "private", "district": "Dhaka", "services": ["emergency", "oncology", "cardiology", "surgery"] },
+    { "name": "Evercare Hospital (Apollo)", "tier": "private", "district": "Dhaka", "services": ["emergency", "oncology", "surgery", "intensive care"] },
+    { "name": "Labaid Cancer Hospital", "tier": "private", "district": "Dhaka", "services": ["cancer diagnosis", "chemotherapy", "radiotherapy"] },
+    { "name": "Chattogram Medical College Hospital", "tier": "district", "district": "Chattogram", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Cox's Bazar District Sadar Hospital", "tier": "district", "district": "Cox's Bazar", "services": ["emergency", "general medicine", "surgery", "blood transfusion"] },
+    { "name": "Rajshahi Medical College Hospital", "tier": "district", "district": "Rajshahi", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Khulna Medical College Hospital", "tier": "district", "district": "Khulna", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Sylhet MAG Osmani Medical College Hospital", "tier": "district", "district": "Sylhet", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Barishal Sher-e-Bangla Medical College Hospital", "tier": "district", "district": "Barishal", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Rangpur Medical College Hospital", "tier": "district", "district": "Rangpur", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Mymensingh Medical College Hospital", "tier": "district", "district": "Mymensingh", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Cumilla Medical College Hospital", "tier": "district", "district": "Cumilla", "services": ["emergency", "general medicine", "surgery", "hematology"] },
+    { "name": "Bogura Shaheed Ziaur Rahman Medical College", "tier": "district", "district": "Bogura", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Dinajpur District Hospital", "tier": "district", "district": "Dinajpur", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Jashore District Hospital", "tier": "district", "district": "Jashore", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Faridpur Medical College Hospital", "tier": "district", "district": "Faridpur", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Tangail District Hospital", "tier": "district", "district": "Tangail", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Gazipur Shaheed Tajuddin Ahmad Medical College", "tier": "district", "district": "Gazipur", "services": ["emergency", "general medicine", "surgery"] },
+    { "name": "Pabna District Hospital", "tier": "district", "district": "Pabna", "services": ["emergency", "general medicine", "surgery"] }
+  ]
+}

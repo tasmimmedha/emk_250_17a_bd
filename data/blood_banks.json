@@ -1,0 +1,21 @@
+{
+  "note": "Static knowledge base for v1. Sample data for the demo — verify before production use. contactType: voluntary_org | hospital_blood_bank | red_crescent.",
+  "blood_banks": [
+    { "name": "Sandhani National Blood Donation Organization", "district": "Dhaka", "contactType": "voluntary_org" },
+    { "name": "BADHAN Blood Donation Organization", "district": "Dhaka", "contactType": "voluntary_org" },
+    { "name": "Quantum Blood Bank", "district": "Dhaka", "contactType": "voluntary_org" },
+    { "name": "Bangladesh Red Crescent Blood Bank", "district": "Dhaka", "contactType": "red_crescent" },
+    { "name": "Dhaka Medical College Hospital Blood Bank", "district": "Dhaka", "contactType": "hospital_blood_bank" },
+    { "name": "BSMMU Blood Bank", "district": "Dhaka", "contactType": "hospital_blood_bank" },
+    { "name": "Chattogram Medical College Hospital Blood Bank", "district": "Chattogram", "contactType": "hospital_blood_bank" },
+    { "name": "Red Crescent Blood Bank, Chattogram", "district": "Chattogram", "contactType": "red_crescent" },
+    { "name": "Cox's Bazar Sadar Hospital Blood Bank", "district": "Cox's Bazar", "contactType": "hospital_blood_bank" },
+    { "name": "Rajshahi Medical College Hospital Blood Bank", "district": "Rajshahi", "contactType": "hospital_blood_bank" },
+    { "name": "Khulna Medical College Hospital Blood Bank", "district": "Khulna", "contactType": "hospital_blood_bank" },
+    { "name": "Sylhet MAG Osmani Medical College Blood Bank", "district": "Sylhet", "contactType": "hospital_blood_bank" },
+    { "name": "Barishal Sher-e-Bangla Medical College Blood Bank", "district": "Barishal", "contactType": "hospital_blood_bank" },
+    { "name": "Rangpur Medical College Hospital Blood Bank", "district": "Rangpur", "contactType": "hospital_blood_bank" },
+    { "name": "Mymensingh Medical College Hospital Blood Bank", "district": "Mymensingh", "contactType": "hospital_blood_bank" },
+    { "name": "Cumilla Medical College Hospital Blood Bank", "district": "Cumilla", "contactType": "hospital_blood_bank" }
+  ]
+}

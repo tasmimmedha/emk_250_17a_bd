@@ -1,0 +1,10 @@
+{
+  "title": "Treatment pipeline — plain-language stages",
+  "stages": [
+    { "stage": 1, "key": "diagnosis", "name": "Diagnosis", "description": "The doctor confirms the illness through tests and explains the condition in simple words." },
+    { "stage": 2, "key": "specialist", "name": "Specialist consultation", "description": "See the right specialist (oncologist, hematologist, or surgeon) at a hospital that has that department." },
+    { "stage": 3, "key": "treatment", "name": "Treatment begins", "description": "Chemotherapy, medication, or surgery starts according to the specialist's plan." },
+    { "stage": 4, "key": "blood", "name": "Blood may be needed", "description": "Many treatments need blood or platelets — the hospital blood bank or voluntary organizations arrange donors." },
+    { "stage": 5, "key": "recovery", "name": "Recovery & follow-up", "description": "Regular check-ups, rest, and follow-up visits to track progress." }
+  ]
+}

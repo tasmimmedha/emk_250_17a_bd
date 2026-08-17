@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodConnect BD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🩸</span>
+      <div class="brand-text">
+        <h1>BloodConnect BD</h1>
+        <p data-i18n="tagline">রক্ত, হাসপাতাল ও চিকিৎসা পথনির্দেশনা — এক জায়গায়</p>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="district-select" data-i18n-title="districtTitle" title="জেলা নির্বাচন করুন"></select>
+      <button id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite"></main>
+
+  <footer class="composer">
+    <input
+      id="message-input"
+      type="text"
+      data-i18n-placeholder="inputPlaceholder"
+      placeholder="আপনার পরিস্থিতি লিখুন…"
+      autocomplete="off"
+    />
+    <button id="send-btn" type="button" data-i18n="send">পাঠান</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
