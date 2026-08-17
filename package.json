@@ -1,7 +1,7 @@
 {
   "name": "bloodconnect-bd",
   "version": "1.0.0",
-  "description": "BloodConnect BD — free-tier Gemini agent that routes patients to hospitals, connects blood banks, and guides treatment next steps (Bangla-first).",
+  "description": "BloodConnect BD — Bangla-first agent (Google Gemma via Hugging Face) that routes patients to hospitals, connects blood banks, and guides treatment next steps.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

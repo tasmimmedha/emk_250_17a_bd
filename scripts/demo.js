@@ -1,11 +1,11 @@
-// Demo runner — calls the real Gemini API for the 5 core scenarios.
-// Needs GEMINI_API_KEY set (see .env.example). Run with: npm run demo
+// Demo runner — calls the real Hugging Face router for the 5 core scenarios.
+// Needs HF_TOKEN set (see .env.example). Run with: npm run demo
 require("dotenv").config();
 
 const fs = require("fs");
 const path = require("path");
 
-const { callGemini } = require("../lib/gemini");
+const { callChat } = require("../lib/llm");
 const { pickContext, buildUserMessage } = require("../lib/context");
 
 const systemPrompt = fs.readFileSync(path.join(__dirname, "..", "prompts", "system.txt"), "utf8");
@@ -19,8 +19,8 @@ const scenarios = [
 ];
 
 (async () => {
-  if (!process.env.GEMINI_API_KEY) {
-    console.log("No GEMINI_API_KEY found — set it first (copy .env.example to .env).");
+  if (!process.env.HF_TOKEN) {
+    console.log("No HF_TOKEN found — set it first (copy .env.example to .env).");
     process.exit(0);
   }
 
@@ -33,9 +33,9 @@ const scenarios = [
 
     const context = pickContext(s.district);
     const userText = buildUserMessage(s.message, s.district, "bn", context);
-    const reply = await callGemini(systemPrompt, userText, {
-      apiKey: process.env.GEMINI_API_KEY,
-      model: process.env.GEMINI_MODEL,
+    const reply = await callChat(systemPrompt, userText, {
+      token: process.env.HF_TOKEN,
+      model: process.env.HF_MODEL,
     });
     console.log(`\nAgent:\n${reply}`);
   }

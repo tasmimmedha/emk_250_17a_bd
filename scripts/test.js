@@ -2,7 +2,7 @@
 // Run with: npm test
 const assert = require("node:assert");
 
-const { callGemini, extractText, RETRY_DELAYS_MS } = require("../lib/gemini");
+const { callChat, extractText, RETRY_DELAYS_MS } = require("../lib/llm");
 const { loadData, pickContext, buildUserMessage } = require("../lib/context");
 const fs = require("fs");
 const path = require("path");
@@ -18,14 +18,14 @@ const okResponse = () => ({
   status: 200,
   ok: true,
   json: async () => ({
-    candidates: [{ content: { parts: [{ text: "আপনার জেলা কোনটি?" }] } }],
+    choices: [{ message: { content: "আপনার জেলা কোনটি?" } }],
   }),
 });
 
 const rateLimited = () => ({
   status: 429,
   ok: false,
-  json: async () => ({ error: { status: "RESOURCE_EXHAUSTED", message: "Rate limit" } }),
+  json: async () => ({ error: { message: "Rate limit" } }),
 });
 
 const serverError = () => ({
@@ -89,28 +89,25 @@ for (const s of scenarios) {
   console.log(`   - ${s.label}: ok`);
 }
 
-// ---------- Gemini wrapper ----------
-console.log("5. extractText parses Gemini candidates");
-assert.strictEqual(
-  extractText({ candidates: [{ content: { parts: [{ text: "hi" }, { text: " there" }] } }] }),
-  "hi there"
-);
+// ---------- LLM wrapper ----------
+console.log("5. extractText parses chat completion responses");
+assert.strictEqual(extractText({ choices: [{ message: { content: "  hi there  " } }] }), "hi there");
 assert.strictEqual(extractText({}), "", "empty response -> empty string");
 
-console.log("6. callGemini returns text on success");
+console.log("6. callChat returns text on success");
 (async () => {
-  const reply = await callGemini(systemPrompt, "test", {
-    apiKey: "fake-key",
+  const reply = await callChat(systemPrompt, "test", {
+    token: "fake-token",
     fetchImpl: makeStub(() => okResponse()),
   });
   assert.strictEqual(reply, "আপনার জেলা কোনটি?");
   console.log("   - ok");
 
-  console.log("7. callGemini retries with backoff on 429, then succeeds");
+  console.log("7. callChat retries with backoff on 429, then succeeds");
   let calls = 0;
   const delays = [];
-  const reply2 = await callGemini(systemPrompt, "test", {
-    apiKey: "fake-key",
+  const reply2 = await callChat(systemPrompt, "test", {
+    token: "fake-token",
     fetchImpl: makeStub(() => {
       calls++;
       return calls <= 2 ? rateLimited() : okResponse();
@@ -125,11 +122,11 @@ console.log("6. callGemini returns text on success");
   assert.strictEqual(reply2, "আপনার জেলা কোনটি?");
   console.log("   - ok");
 
-  console.log("8. callGemini throws after retries are exhausted");
+  console.log("8. callChat throws after retries are exhausted");
   calls = 0;
   await assert.rejects(
-    callGemini(systemPrompt, "test", {
-      apiKey: "fake-key",
+    callChat(systemPrompt, "test", {
+      token: "fake-token",
       fetchImpl: makeStub(() => {
         calls++;
         return rateLimited();
@@ -142,23 +139,23 @@ console.log("6. callGemini returns text on success");
   assert.strictEqual(calls, RETRY_DELAYS_MS.length + 1, "1 initial + 3 retries");
   console.log("   - ok");
 
-  console.log("9. callGemini surfaces non-rate-limit errors");
+  console.log("9. callChat surfaces non-rate-limit errors");
   await assert.rejects(
-    callGemini(systemPrompt, "test", {
-      apiKey: "fake-key",
+    callChat(systemPrompt, "test", {
+      token: "fake-token",
       fetchImpl: makeStub(() => serverError()),
     }),
     /Internal error/
   );
   console.log("   - ok");
 
-  console.log("10. callGemini requires an API key");
+  console.log("10. callChat requires an HF token");
   await assert.rejects(
-    callGemini(systemPrompt, "test", {
-      apiKey: "",
+    callChat(systemPrompt, "test", {
+      token: "",
       fetchImpl: makeStub(() => okResponse()),
     }),
-    /GEMINI_API_KEY/
+    /HF_TOKEN/
   );
   console.log("   - ok");
 
