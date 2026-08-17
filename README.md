@@ -1,6 +1,6 @@
 # 🩸 BloodConnect BD
 
-A free, Bangla-first AI assistant that helps people in Bangladesh find the right **hospital**, connect with a **blood bank**, and understand the **next treatment step** — powered by the free tier of **Gemini 2.5 Flash**.
+A Bangla-first AI assistant that helps people in Bangladesh find the right **hospital**, connect with a **blood bank**, and understand the **next treatment step** — powered by **Google's Gemma** model, served through the **Hugging Face Inference API**.
 
 ## The problem
 
@@ -21,41 +21,71 @@ BloodConnect BD is a simple chat interface. A user types their situation in Bang
 3. Blood bank contact (when relevant)
 4. The next treatment step
 
-It always asks for the district before recommending a hospital, keeps answers short and human, and falls back to honest general guidance when the knowledge base has no data.
+The agent always asks for the district before recommending a hospital, keeps answers short and human, and falls back to honest general guidance when the knowledge base has no data.
 
-## Stack (100% free)
+## Stack (near-zero cost)
 
 | Layer | Tool | Why |
 |---|---|---|
-| Model | Gemini 2.5 Flash (free tier) | ~15 RPM, ~1,500 requests/day — no credit card |
-| API access | Google AI Studio → API key | No billing, no expiration |
+| Model | `google/gemma-3-27b-it` (via HF router) | Handles Bangla well; ~$0.00002 per chat exchange |
+| API access | Hugging Face token | One token for 136+ models; pay-per-token |
 | Frontend | Plain HTML / CSS / JS | No build step, fast to ship |
-| Backend | Node.js + Express (serverless-ready) | Keeps the API key server-side |
+| Backend | Node.js + Express (serverless-ready) | Keeps the token server-side |
 | Data | Static JSON files | No database needed for v1 |
-| Hosting | Vercel / Netlify (free tier) | Zero-cost deployment |
+| Hosting | Vercel / Netlify (free tier) | Zero-cost hosting |
+
+> **Why not Gemini?** Gemini is **not** served by the Hugging Face API (verified — the router returns `model_not_found`). Gemma is Google's open model family available there and is the closest match. The model is fully configurable via `HF_MODEL`.
 
 ## Quick start
 
-1. **Get a free API key** — [Google AI Studio](https://aistudio.google.com/apikey) → Create API key. No billing required.
+Requires **Node.js 18+**.
+
+1. **Get a Hugging Face token** — [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) → create a token with *Make calls to Inference Providers* permission.
 
 2. **Install and run**
 
    ```bash
    npm install
-   cp .env.example .env   # then put your key in .env
+   cp .env.example .env   # then put your token in .env
    npm start
    ```
 
 3. **Open** http://localhost:3000 — pick a district, type in Bangla, chat.
 
-> Requires Node.js 18+.
+## Environment variables
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `HF_TOKEN` | ✅ | — | Hugging Face token (Inference Providers permission) |
+| `HF_MODEL` | — | `google/gemma-3-27b-it` | Any model on the HF router, e.g. `google/gemma-4-31B-it`, `Qwen/Qwen3-8B`, `deepseek-ai/DeepSeek-V4-Flash` |
+| `PORT` | — | `3000` | HTTP port for the server |
 
 ## How it works
 
 - `server.js` serves the UI and exposes `POST /api/chat`.
 - Each request trims the static knowledge base to the **selected district** (plus national referral hospitals) — the full dataset is never resent to the model.
 - The system prompt (in `prompts/system.txt`) defines the persona, the three core functions (**route → connect → guide**), and the response format.
-- Rate limits (HTTP 429) are handled with **exponential backoff: 1s → 2s → 4s** on the server, so the demo never breaks mid-conversation.
+- Rate limits (HTTP 429/503) are handled with **exponential backoff: 1s → 2s → 4s** on the server, so the demo never breaks mid-conversation.
+
+## API reference
+
+**`GET /api/health`** — liveness check. Returns `{ "ok": true }`.
+
+**`POST /api/chat`**
+
+```json
+{
+  "message": "আমার বাবার O+ রক্ত দরকার, জরুরি!",
+  "district": "Rajshahi",
+  "language": "bn"
+}
+```
+
+- `message` *(required)* — the user's situation in free text.
+- `district` *(optional)* — one of the 64 districts (from the dropdown).
+- `language` *(optional)* — `"bn"` (default) or `"en"`.
+
+Response: `{ "reply": "১. পরিস্থিতির সারসংক্ষেপ…" }`.
 
 ## Core scenarios (for your demo)
 
@@ -67,13 +97,13 @@ It always asks for the district before recommending a hospital, keeps answers sh
 | 4 | “What happens next” | “চিকিৎসা শুরু হয়েছে, এরপর কী হবে?” |
 | 5 | Student volunteer inquiry | “আমি একজন ছাত্র, স্বেচ্ছাসেবক হতে চাই” |
 
-Test them live against the API (needs your key):
+Run all five live against the API (needs your token in `.env`):
 
 ```bash
 npm run demo
 ```
 
-Run the offline tests (no key needed — stubs the API and verifies the 5 scenarios, context trimming, and backoff):
+Run the offline tests — no token needed; stubs the API and verifies the 5 scenarios, context trimming, and backoff:
 
 ```bash
 npm test
@@ -83,10 +113,10 @@ npm test
 
 1. Push this repo to GitHub.
 2. In Vercel, **Add New Project** → import the repo.
-3. Add an environment variable: `GEMINI_API_KEY` = your key.
+3. Add an environment variable: `HF_TOKEN` = your token.
 4. Deploy — `vercel.json` is already set up for the Express server.
 
-Netlify works too: use the same repo, build command `npm install`, start command `node server.js`, and set `GEMINI_API_KEY` in the dashboard.
+Netlify works too: same repo, build command `npm install`, start command `node server.js`, and set `HF_TOKEN` in the dashboard.
 
 ## Project structure
 
@@ -99,7 +129,7 @@ Netlify works too: use the same repo, build command `npm install`, start command
 ├── prompts/system.txt     # Agent persona, rules, response format (Bangla)
 ├── lib/
 │   ├── context.js         # Load + trim context by district, build prompt
-│   └── gemini.js          # Gemini call with 429 exponential backoff
+│   └── llm.js             # Hugging Face router call with 429 exponential backoff
 ├── public/                # Chat UI (HTML/CSS/JS, Bangla font)
 ├── scripts/
 │   ├── test.js            # Offline tests (stub API)
@@ -108,9 +138,9 @@ Netlify works too: use the same repo, build command `npm install`, start command
 └── vercel.json
 ```
 
-## Guardrails (free tier)
+## Guardrails
 
-- **Stays on `gemini-2.5-flash`** — the free model. Configurable via `GEMINI_MODEL`.
+- **Model is configurable** — swap any router model via `HF_MODEL` without code changes.
 - **Context is trimmed per request** — only district-relevant hospitals/banks go to the model.
 - **Rate limits handled gracefully** — server-side exponential backoff, friendly client errors.
 - **Single agent for v1** — no multi-agent orchestration; the core loop (ask → route → guide) is the whole product.
@@ -120,3 +150,4 @@ Netlify works too: use the same repo, build command `npm install`, start command
 - Replace the sample hospital/blood bank data with verified, real entries before public use.
 - Add phone numbers and live availability to blood bank entries.
 - Add a donation-form / volunteer registration flow.
+- Add multi-turn conversation memory (the agent is currently stateless per message).
